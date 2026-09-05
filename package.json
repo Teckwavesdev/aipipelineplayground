@@ -1,0 +1,25 @@
+{
+  "name": "aipipelineplayground",
+  "version": "1.0.0",
+  "description": "AIPipeline is a multi-agent SDLC automation platform for software shops. A team member files a task in the portal, AI agents read the shop's own code repositories, draft a technical spec, and route it for human approval. Once approved, a coding agent implements the change against the real repository and opens a pull request for review.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Teckwavesdev/aipipelineplayground.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Teckwavesdev/aipipelineplayground/issues"
+  },
+  "homepage": "https://github.com/Teckwavesdev/aipipelineplayground#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemailer": "^10.0.0"
+  }
+}
