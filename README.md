@@ -28,6 +28,41 @@ To take your first action:
 2. Or explore the pre-loaded example tasks in this project to see the pipeline run without writing your own task first.
 3. Watch the AI pipeline read the repository, draft a spec, wait for approval, implement the change, and open a pull request — all in real time.
 
+## Contact form &amp; admin email notification
+
+This is the first mail-sending feature added to the playground. A minimal
+Express app in `src/server.js` serves a contact form and exposes
+`POST /contact`. On a successful submission it now sends an email
+notification to the admin via `src/mailer.js` (built on Nodemailer), so
+enquiries are seen promptly. The visitor's request/response is unaffected
+even if the notification email fails to send — the failure is only logged
+server-side, never surfaced to the visitor, and the admin address is never
+exposed in any response.
+
+Install dependencies and run the app:
+
+```bash
+npm install
+npm start
+```
+
+Configure mail sending via environment variables (copy `.env.example` to
+`.env` and fill in your own values — no mail provider is preconfigured):
+
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` — SMTP
+  transport settings for Nodemailer.
+- `SMTP_FROM` — the "from" address used for outgoing notification emails.
+- `ADMIN_EMAIL` — the address (or addresses) that receive contact form
+  enquiries. This is server-side configuration only and is never rendered
+  to website visitors.
+
+Run the unit tests (uses Node's built-in test runner with a stubbed mail
+transport, so no real SMTP server or credentials are required):
+
+```bash
+npm test
+```
+
 ## Running the .NET Hello World sample
 
 This repo also includes a minimal .NET console sample in `HelloWorld/` to exercise the pipeline against a .NET task. It requires only the .NET SDK — no other setup.
